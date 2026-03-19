@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Wall Group AI Transformation | Blue Canvas</title>
+  <title>Wall Group Social Media Automation | Blue Canvas</title>
   <style>
     * { margin:0; padding:0; box-sizing:border-box }
     :root {
@@ -14,10 +14,13 @@
       --text: #1a1a2e;
       --text-light: #666;
       --spar-green: #00A859;
+      --facebook-blue: #1877F2;
+      --tiktok-black: #000000;
+      --success-green: #10B981;
     }
     body { 
       font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; 
-      background:#f8f9fa; 
+      background:linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); 
       overflow:hidden; 
       height:100vh;
       user-select: none;
@@ -92,217 +95,324 @@
       justify-content:center; 
       font-size:32px; 
       font-weight:800; 
-      color:white 
+      color:white;
+      position: relative;
+      overflow: hidden;
     }
 
-    .scan-container { 
-      background:white; 
-      border-radius:12px; 
-      padding:20px; 
-      box-shadow:0 4px 12px rgba(0,0,0,.1); 
-      margin-bottom:24px; 
-      width:100%; 
-      max-width:400px 
-    }
-    .scan-url { 
-      font-size:14px; 
-      color:var(--blue); 
-      margin-bottom:8px 
-    }
-    .scan-progress { 
-      background:#eee; 
-      height:6px; 
-      border-radius:3px; 
-      overflow:hidden; 
-      margin:16px 0 
-    }
-    .scan-bar { 
-      height:100%; 
-      background:var(--blue); 
-      width:0%; 
-      transition:width 2s ease-out 
+    .logo::after {
+      content: "🤖";
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      font-size: 20px;
+      background: var(--blue);
+      border-radius: 50%;
+      padding: 4px;
     }
 
-    .score-container { 
-      margin:24px 0; 
-      display:flex; 
-      flex-direction:column; 
-      align-items:center 
-    }
-    .score-ring { 
-      margin-bottom:16px 
-    }
-    .score-label { 
-      font-size:14px; 
-      color:var(--text-light); 
-      font-weight:600; 
-      text-transform:uppercase 
+    .problem-grid {
+      display: grid;
+      gap: 16px;
+      margin: 24px 0;
+      width: 100%;
+      max-width: 450px;
     }
 
-    .search-result { 
-      background:#fff; 
-      border-radius:12px; 
-      padding:16px; 
-      text-align:left; 
-      margin:12px 0; 
-      box-shadow:0 2px 8px rgba(0,0,0,.05); 
-      max-width:400px; 
-      width:100% 
-    }
-    .result-url { 
-      font-size:12px; 
-      color:#202124; 
-      margin-bottom:4px 
-    }
-    .result-title { 
-      font-size:18px; 
-      color:#1a0dab; 
-      margin:4px 0; 
-      font-weight:500 
-    }
-    .result-desc { 
-      font-size:13px; 
-      color:#4d5156; 
-      line-height:1.4 
-    }
-    .result-improved .result-title { 
-      color:var(--spar-green) 
+    .problem-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+      border-left: 4px solid var(--red);
+      text-align: left;
     }
 
-    .chat-container { 
-      background:white; 
-      border-radius:16px; 
-      padding:20px; 
-      max-width:400px; 
-      width:100%; 
-      box-shadow:0 4px 16px rgba(0,0,0,.1); 
-      height:300px; 
-      display:flex; 
-      flex-direction:column 
-    }
-    .chat-header { 
-      font-size:16px; 
-      font-weight:600; 
-      color:var(--text); 
-      margin-bottom:16px; 
-      display:flex; 
-      align-items:center; 
-      gap:8px 
-    }
-    .chat-status { 
-      width:8px; 
-      height:8px; 
-      background:var(--spar-green); 
-      border-radius:50% 
-    }
-    .chat-messages { 
-      flex:1; 
-      overflow-y:auto; 
-      padding-right:8px 
-    }
-    .chat-msg { 
-      background:#f1f3f5; 
-      padding:8px 12px; 
-      border-radius:12px; 
-      margin-bottom:8px; 
-      font-size:14px; 
-      opacity:0; 
-      transform:translateY(10px); 
-      animation:chatIn .4s ease forwards 
-    }
-    .chat-msg.ai { 
-      background:var(--blue); 
-      color:white; 
-      margin-left:20px 
-    }
-    @keyframes chatIn { 
-      to { 
-        opacity:1; 
-        transform:translateY(0) 
-      } 
+    .problem-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
     }
 
-    .roi-grid { 
-      display:grid; 
-      grid-template-columns:1fr 1fr; 
-      gap:16px; 
-      margin:24px 0; 
-      width:100%; 
-      max-width:400px 
-    }
-    .roi-card { 
-      background:white; 
-      padding:16px; 
-      border-radius:12px; 
-      text-align:center; 
-      box-shadow:0 2px 8px rgba(0,0,0,.05) 
-    }
-    .roi-number { 
-      font-size:24px; 
-      font-weight:800; 
-      color:var(--spar-green); 
-      margin-bottom:4px 
-    }
-    .roi-label { 
-      font-size:12px; 
-      color:var(--text-light); 
-      font-weight:600 
+    .problem-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
     }
 
-    .cta-container { 
-      background:white; 
-      border-radius:16px; 
-      padding:24px; 
-      max-width:400px; 
-      width:100%; 
-      box-shadow:0 4px 16px rgba(0,0,0,.1); 
-      text-align:center 
-    }
-    .cta-button { 
-      background:var(--blue); 
-      color:white; 
-      padding:12px 24px; 
-      border-radius:8px; 
-      text-decoration:none; 
-      font-weight:600; 
-      margin:8px 4px; 
-      display:inline-block; 
-      transition:all .2s 
-    }
-    .cta-button:hover { 
-      background:#1e3a8a 
-    }
-    .cta-button.secondary { 
-      background:var(--spar-green) 
+    .problem-desc {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.4;
     }
 
-    .typing { 
-      margin:8px 0 
-    }
-    .typing span { 
-      display:inline-block; 
-      width:6px; 
-      height:6px; 
-      background:#999; 
-      border-radius:50%; 
-      margin:0 2px; 
-      animation:bounce .6s infinite 
-    }
-    .typing span:nth-child(2) { 
-      animation-delay:.15s 
-    }
-    .typing span:nth-child(3) { 
-      animation-delay:.3s 
-    }
-    @keyframes bounce { 
-      50% { 
-        transform:translateY(-4px) 
-      } 
+    .cost-highlight {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 16px 0;
+      font-size: 16px;
+      color: var(--red);
+      font-weight: 600;
     }
 
-    .highlight-blue { color:var(--blue); font-weight:600 }
-    .highlight-green { color:var(--spar-green); font-weight:600 }
-    .highlight-red { color:var(--red); font-weight:600 }
+    .social-demo {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 4px 16px rgba(0,0,0,.1);
+      text-align: left;
+    }
+
+    .social-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .facebook-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--facebook-blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+    }
+
+    .tiktok-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--tiktok-black);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+    }
+
+    .platform-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .post-preview {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.4;
+      position: relative;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .post-preview.show {
+      animation: postIn 0.5s ease forwards;
+    }
+
+    @keyframes postIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+
+    .generating-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--success-green);
+      color: white;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .website-comparison {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+      width: 100%;
+      max-width: 500px;
+      margin: 24px 0;
+    }
+
+    .website-preview {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+      overflow: hidden;
+    }
+
+    .website-header {
+      padding: 8px;
+      background: #f1f3f4;
+      font-size: 10px;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    .website-content {
+      padding: 12px;
+      text-align: left;
+    }
+
+    .website-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .website-desc {
+      font-size: 10px;
+      color: var(--text-light);
+      line-height: 1.3;
+    }
+
+    .old-site {
+      border: 2px solid var(--red);
+    }
+
+    .new-site {
+      border: 2px solid var(--success-green);
+    }
+
+    .vs-arrow {
+      font-size: 24px;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .automation-steps {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 4px 16px rgba(0,0,0,.1);
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .step-item:last-child {
+      border-bottom: none;
+    }
+
+    .step-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .step-text {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .savings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .savings-card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+      border-top: 4px solid var(--success-green);
+    }
+
+    .savings-number {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--success-green);
+      margin-bottom: 4px;
+    }
+
+    .savings-label {
+      font-size: 12px;
+      color: var(--text-light);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .cta-container {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 4px 16px rgba(0,0,0,.1);
+      text-align: center;
+    }
+
+    .cta-button {
+      background: var(--blue);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 8px 4px;
+      display: inline-block;
+      transition: all .2s;
+    }
+
+    .cta-button:hover {
+      background: #1e3a8a;
+    }
+
+    .cta-button.secondary {
+      background: var(--spar-green);
+    }
+
+    .cta-button.accent {
+      background: var(--facebook-blue);
+    }
+
+    .highlight-blue { color: var(--blue); font-weight: 600; }
+    .highlight-green { color: var(--spar-green); font-weight: 600; }
+    .highlight-red { color: var(--red); font-weight: 600; }
+    .highlight-facebook { color: var(--facebook-blue); font-weight: 600; }
   </style>
 </head>
 <body>
@@ -310,141 +420,192 @@
 <!-- Slide 1: Hook -->
 <div class="slide active">
   <div class="logo">🛒</div>
-  <h1>What if AI could transform your <span class="highlight-green">convenience stores</span> overnight?</h1>
-  <p>We found some interesting patterns in Wall Group's digital presence...</p>
+  <h1>What if you <span class="highlight-red">never had to worry</span> about social media again?</h1>
+  <p>Wall Group could run <span class="highlight-facebook">Facebook</span> and <span class="highlight-blue">TikTok</span> on autopilot across all 8 stores</p>
 </div>
 
-<!-- Slide 2: Scan -->
+<!-- Slide 2: Current Problems -->
 <div class="slide">
-  <h2>Scanning Wall Group's Digital Footprint</h2>
-  <div class="scan-container">
-    <div class="scan-url">https://wallgroup.co.uk</div>
-    <div style="font-weight:600; margin:8px 0;">Analyzing 8 SPAR/EUROSPAR locations...</div>
-    <div class="scan-progress">
-      <div class="scan-bar"></div>
+  <h2>The Problems Draining Your Time</h2>
+  
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-icon">⏰</div>
+      <div class="problem-title">Social Media Burden</div>
+      <div class="problem-desc">Posting daily to Facebook & TikTok for 8 stores = hours of your life gone every week</div>
     </div>
-    <div style="font-size:14px; color:var(--text-light);">
-      ✓ SEO Structure<br>
-      ✓ Local Search Presence<br>
-      ✓ Competitor Analysis<br>
-      ✓ Multi-location Performance
+    
+    <div class="problem-card">
+      <div class="problem-icon">💸</div>
+      <div class="problem-title">Failed Marketing Hire</div>
+      <div class="problem-desc">Spent money on marketing manager who didn't work out. Back to square one.</div>
+    </div>
+    
+    <div class="problem-card">
+      <div class="problem-icon">🗑️</div>
+      <div class="problem-title">"Crap" Website</div>
+      <div class="problem-desc">Your words, not ours. BaseKit site from 2015 that looks like it's from 2005.</div>
     </div>
   </div>
+  
+  <div class="cost-highlight">
+    💰 Marketing manager salary: £25,000/year + recruitment costs
+  </div>
 </div>
 
-<!-- Slide 3: Issues -->
+<!-- Slide 3: Social Media Demo -->
 <div class="slide">
-  <h2>Critical Issues Discovered</h2>
-  <div class="score-container">
-    <svg class="score-ring" width="120" height="120" viewBox="0 0 120 120">
-      <circle cx="60" cy="60" r="50" fill="none" stroke="#eee" stroke-width="8"/>
-      <circle class="score-circle" cx="60" cy="60" r="50" fill="none" stroke="var(--red)" 
-        stroke-width="8" stroke-linecap="round" stroke-dasharray="314" 
-        stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
-      <text x="60" y="65" text-anchor="middle" font-size="28" font-weight="700" fill="var(--text)">
-        <tspan class="score-num">18</tspan>
-      </text>
-    </svg>
-    <div class="score-label">SEO Health Score</div>
-  </div>
-  <p><span class="highlight-red">Critical:</span> Empty meta tags, missing local SEO, 9-year-old website platform</p>
-  <p>You're invisible for <span class="highlight-blue">500+ Belfast convenience store searches</span> monthly</p>
-</div>
-
-<!-- Slide 4: Fixes -->
-<div class="slide">
-  <h2>Before vs After Google Results</h2>
+  <h2>AI Creates Your Facebook Posts</h2>
   
-  <div class="search-result">
-    <div class="result-url">wallgroup.co.uk</div>
-    <div class="result-title">Home Page</div>
-    <div class="result-desc">No description available for this page.</div>
-  </div>
-  
-  <div style="font-size:24px; margin:16px 0;">↓</div>
-  
-  <div class="search-result result-improved">
-    <div class="result-url">wallgroup.co.uk</div>
-    <div class="result-title">Wall Group | 8 SPAR & EUROSPAR Stores | Belfast</div>
-    <div class="result-desc">North Belfast's leading supermarket group. Fresh food, FeedMe Deli, Post Office services. Flax EUROSPAR, Ardoyne + 7 locations. Open 7 days.</div>
-  </div>
-  
-  <p style="margin-top:16px;"><span class="highlight-green">Score: 85/100</span> after AI optimization</p>
-</div>
-
-<!-- Slide 5: Google Ads -->
-<div class="slide">
-  <h2>Google Ads Opportunity</h2>
-  
-  <div style="background:white; padding:16px; border-radius:12px; margin:16px 0; text-align:left; max-width:400px;">
-    <div style="font-size:12px; color:#5f6368; margin-bottom:8px;">Sponsored</div>
-    <div style="color:#1a0dab; font-size:18px; margin-bottom:4px;">Belfast Convenience Store | Wall Group SPAR</div>
-    <div style="color:#4d5156; font-size:13px; line-height:1.4;">Fresh food, hot deli, Post Office. 8 locations across North Belfast. Open late. Free parking.</div>
-    <div style="color:#202124; font-size:12px; margin-top:8px;">wallgroup.co.uk</div>
-  </div>
-  
-  <p><span class="highlight-blue">£50/week budget</span> could capture competitor searches</p>
-  <p>Target: "SPAR Belfast", "convenience store Ardoyne", "Post Office near me"</p>
-</div>
-
-<!-- Slide 6: AI Assistant -->
-<div class="slide">
-  <h2>AI Customer Assistant</h2>
-  
-  <div class="chat-container">
-    <div class="chat-header">
-      <span class="chat-status"></span>
-      Wall Group Assistant
+  <div class="social-demo" id="facebook-demo">
+    <div class="social-header">
+      <div class="facebook-icon">f</div>
+      <div>
+        <div class="platform-name">Facebook</div>
+        <div style="font-size:12px; color:var(--text-light);">Auto-posting for Wall Group</div>
+      </div>
     </div>
-    <div class="chat-messages" id="chat">
-      <div class="typing">
-        <span></span><span></span><span></span>
+    
+    <div class="post-preview">
+      <div class="generating-badge">AI Creating...</div>
+      <strong>Fresh Friday at Flax EUROSPAR! 🥗</strong><br>
+      Pop into our Ardoyne store for today's FeedMe deli specials. Hot soup, fresh sandwiches, and our famous breakfast baps. Open until 7:30pm! #FreshFriday #FeedMeDeli #ArdoyneEats
+      <div class="post-meta">📍 Flax EUROSPAR Ardoyne • 🕐 Posted automatically at 9:00 AM</div>
+    </div>
+  </div>
+  
+  <p style="margin-top:16px;">AI writes <span class="highlight-green">7 posts per week</span> for each store. Daily specials, events, community content.</p>
+</div>
+
+<!-- Slide 4: TikTok Automation -->
+<div class="slide">
+  <h2>TikTok Content & Scheduling</h2>
+  
+  <div class="social-demo">
+    <div class="social-header">
+      <div class="tiktok-icon">📱</div>
+      <div>
+        <div class="platform-name">TikTok Content Plan</div>
+        <div style="font-size:12px; color:var(--text-light);">This week's videos</div>
+      </div>
+    </div>
+    
+    <div class="automation-steps">
+      <div class="step-item">
+        <div class="step-icon">🎬</div>
+        <div class="step-text"><strong>Monday:</strong> "POV: It's 7am and you need breakfast" - FeedMe deli showcase</div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">📦</div>
+        <div class="step-text"><strong>Wednesday:</strong> "Things you can get at your local SPAR" - product highlights</div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">🎉</div>
+        <div class="step-text"><strong>Friday:</strong> "Weekend sorted" - meal deal and essentials</div>
+      </div>
+      <div class="step-item">
+        <div class="step-icon">📍</div>
+        <div class="step-text"><strong>Sunday:</strong> "8 locations across Belfast" - store showcase</div>
       </div>
     </div>
   </div>
   
-  <p style="margin-top:16px;">Handles store hours, product availability, directions - <span class="highlight-green">24/7 customer service</span></p>
+  <p style="margin-top:16px;"><span class="highlight-blue">Scripts, captions, posting times</span> - all handled by AI</p>
 </div>
 
-<!-- Slide 7: ROI -->
+<!-- Slide 5: Website Before/After -->
 <div class="slide">
-  <h2>Revenue Impact Across 8 Stores</h2>
+  <h2>Website Transformation</h2>
   
-  <div class="roi-grid">
-    <div class="roi-card">
-      <div class="roi-number">£24k</div>
-      <div class="roi-label">Annual Revenue Increase</div>
+  <div class="website-comparison">
+    <div class="website-preview old-site">
+      <div class="website-header">wallgroup.co.uk (Current)</div>
+      <div class="website-content">
+        <div class="website-title">Home Page</div>
+        <div class="website-desc">Basic text layout from 2015. No mobile optimization. Looks unprofessional. Customers bounce immediately.</div>
+      </div>
     </div>
-    <div class="roi-card">
-      <div class="roi-number">8x</div>
-      <div class="roi-label">Store Scaling</div>
-    </div>
-    <div class="roi-card">
-      <div class="roi-number">40%</div>
-      <div class="roi-label">Customer Footfall</div>
-    </div>
-    <div class="roi-card">
-      <div class="roi-number">£15</div>
-      <div class="roi-label">Average Spend Boost</div>
+    
+    <div class="vs-arrow">→</div>
+    
+    <div class="website-preview new-site">
+      <div class="website-header">wallgroup.co.uk (AI Redesigned)</div>
+      <div class="website-content">
+        <div class="website-title">8 SPAR & EUROSPAR Stores | Belfast</div>
+        <div class="website-desc">Modern mobile-first design. Store locator, live opening hours, FeedMe ordering, Post Office services. Professional & fast.</div>
+      </div>
     </div>
   </div>
   
-  <p><span class="highlight-blue">Payback in 3 months</span> - Replace failed marketing manager hire with AI</p>
+  <p><span class="highlight-green">Modern, mobile-first design</span> that actually converts visitors to customers</p>
+</div>
+
+<!-- Slide 6: Marketing Campaigns -->
+<div class="slide">
+  <h2>AI Runs Your Marketing Campaigns</h2>
+  
+  <div class="social-demo">
+    <div style="border-bottom: 1px solid #eee; padding-bottom: 16px; margin-bottom: 16px;">
+      <h3 style="font-size: 16px; color: var(--text); margin-bottom: 8px;">🎯 Current Campaign: Back to School</h3>
+      <div style="font-size: 14px; color: var(--text-light); line-height: 1.4;">
+        • Facebook posts about lunch boxes & school supplies<br>
+        • TikTok videos targeting parents<br>
+        • Email to local families<br>
+        • Promotion posts across all 8 stores
+      </div>
+    </div>
+    
+    <div>
+      <h3 style="font-size: 16px; color: var(--text); margin-bottom: 8px;">📅 Next Week: Community Events</h3>
+      <div style="font-size: 14px; color: var(--text-light); line-height: 1.4;">
+        AI detects local Belfast events and creates posts promoting your stores as convenient stops before/after events.
+      </div>
+    </div>
+  </div>
+  
+  <p style="margin-top:16px;">No marketing manager needed. <span class="highlight-blue">AI handles promotions, events, and community engagement</span></p>
+</div>
+
+<!-- Slide 7: Time Savings -->
+<div class="slide">
+  <h2>Get Your Life Back</h2>
+  
+  <div class="savings-grid">
+    <div class="savings-card">
+      <div class="savings-number">15hrs</div>
+      <div class="savings-label">Per Week Saved on Social Media</div>
+    </div>
+    <div class="savings-card">
+      <div class="savings-number">£25k</div>
+      <div class="savings-label">Annual Salary Not Needed</div>
+    </div>
+    <div class="savings-card">
+      <div class="savings-number">8×</div>
+      <div class="savings-label">Stores Managed Automatically</div>
+    </div>
+    <div class="savings-card">
+      <div class="savings-number">24/7</div>
+      <div class="savings-label">AI Never Takes Breaks</div>
+    </div>
+  </div>
+  
+  <p>Spend time with family. Focus on <span class="highlight-green">growing the business</span>, not managing posts.</p>
+  <p style="margin-top:8px;">AI handles the marketing headaches while you <span class="highlight-blue">actually run Wall Group</span>.</p>
 </div>
 
 <!-- Slide 8: CTA -->
 <div class="slide">
   <div class="cta-container">
-    <h2>Ready to Transform Wall Group?</h2>
-    <p style="margin-bottom:24px;">Let's discuss how AI can scale across your 8 locations</p>
+    <h2>Replace Your Marketing Headaches with AI</h2>
+    <p style="margin-bottom:24px;">Let's automate Wall Group's social media across all 8 stores</p>
     
     <a href="tel:+447935217762" class="cta-button">📞 Call Phil</a>
     <a href="https://wa.me/447935217762" class="cta-button secondary">💬 WhatsApp</a>
-    <a href="mailto:contact@bluecanvas.ai" class="cta-button">✉️ Email</a>
+    <a href="mailto:contact@bluecanvas.ai" class="cta-button accent">✉️ Email</a>
     
     <div style="margin-top:16px; font-size:14px; color:var(--text-light);">
       Phil Patterson • Blue Canvas AI<br>
-      Belfast's AI consultancy for local business
+      We automate the stuff you hate doing
     </div>
   </div>
 </div>
@@ -482,9 +643,7 @@ function showSlide(n) {
   
   // Trigger slide-specific animations
   setTimeout(() => {
-    if (currentSlide === 1) animateScan();
-    if (currentSlide === 2) animateScore();
-    if (currentSlide === 5) animateChat();
+    if (currentSlide === 2) animateFacebookPost();
   }, 300);
 }
 
@@ -515,78 +674,32 @@ document.addEventListener('touchend', e => {
 });
 
 // Animations
-function animateScan() {
-  const bar = document.querySelector('.scan-bar');
-  bar.style.width = '100%';
-}
-
-function animateScore() {
-  const circle = document.querySelector('.score-circle');
-  const num = document.querySelector('.score-num');
-  const targetScore = 18;
-  const circumference = 314;
-  const offset = circumference - (targetScore / 100) * circumference;
+function animateFacebookPost() {
+  const post = document.querySelector('.post-preview');
+  const badge = document.querySelector('.generating-badge');
   
-  let current = 0;
-  const duration = 2000;
-  const start = Date.now();
+  // Reset animation
+  post.classList.remove('show');
   
-  function update() {
-    const elapsed = Date.now() - start;
-    const progress = Math.min(elapsed / duration, 1);
+  setTimeout(() => {
+    post.classList.add('show');
     
-    current = Math.floor(progress * targetScore);
-    num.textContent = current;
-    
-    const currentOffset = circumference - (current / 100) * circumference;
-    circle.style.strokeDashoffset = currentOffset;
-    
-    if (progress < 1) requestAnimationFrame(update);
-  }
-  
-  update();
-}
-
-function animateChat() {
-  const chat = document.getElementById('chat');
-  const messages = [
-    { type: 'user', text: "What time is Flax EUROSPAR open tomorrow?" },
-    { type: 'ai', text: "Flax EUROSPAR Ardoyne opens at 8:30 AM tomorrow (Monday). We're open until 7:30 PM. Is there anything specific you're looking for?" },
-    { type: 'user', text: "Do you have FeedMe deli sandwiches ready?" },
-    { type: 'ai', text: "Yes! Our FeedMe deli has fresh hot breakfast and lunch options ready. You can also order online at bit.ly/4q5d3Qv for collection. Shall I check what's available now?" }
-  ];
-  
-  chat.innerHTML = '';
-  
-  messages.forEach((msg, i) => {
     setTimeout(() => {
-      if (i < messages.length - 1) {
-        const typing = document.createElement('div');
-        typing.className = 'typing';
-        typing.innerHTML = '<span></span><span></span><span></span>';
-        chat.appendChild(typing);
-      }
-      
-      setTimeout(() => {
-        if (chat.querySelector('.typing')) {
-          chat.removeChild(chat.querySelector('.typing'));
-        }
-        
-        const div = document.createElement('div');
-        div.className = `chat-msg ${msg.type}`;
-        div.textContent = msg.text;
-        div.style.animationDelay = '0s';
-        chat.appendChild(div);
-        chat.scrollTop = chat.scrollHeight;
-      }, 1000);
-    }, i * 2000);
-  });
+      badge.textContent = '✓ Posted';
+      badge.style.background = 'var(--success-green)';
+    }, 1000);
+  }, 500);
 }
 
 // Dot navigation
 dots.forEach((dot, i) => {
   dot.addEventListener('click', () => showSlide(i));
 });
+
+// Auto-play on load (for demo purposes)
+setTimeout(() => {
+  if (currentSlide === 2) animateFacebookPost();
+}, 1000);
 </script>
 
 </body>
